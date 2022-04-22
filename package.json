@@ -11,11 +11,11 @@
     "node": ">=12.0.0"
   },
   "scripts": {
-    "start": "pm2 start ecosystem.config.json --no-daemon",
-    "dev": "cross-env NODE_ENV=development nodemon src/index.ts",
+    "start": "node init && pm2 start ecosystem.config.json --no-daemon",
+    "dev": "node init && cross-env NODE_ENV=development nodemon src/index.ts",
     "test": "cross-env NODE_ENV=test jest -i --colors --verbose --detectOpenHandles",
     "test:watch": "cross-env NODE_ENV=test jest -i --watchAll",
-    "build": "cross-env NODE_ENV=production babel src --config-file ./babel.config.js --out-dir ./dist --extensions .ts --out-file-extension .js --copy-files",
+    "build": "node init && cross-env NODE_ENV=production babel src --config-file ./babel.config.js --out-dir ./dist --extensions .ts --out-file-extension .js --copy-files",
     "coverage": "jest -i --coverage",
     "coverage:coveralls": "jest -i --coverage --coverageReporters=text-lcov | coveralls",
     "lint": "eslint . --ext .js,.ts",
